@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <Resource name="jdbc/databaseOneXaDataSource"
+              auth="Container"
+              type="org.postgresql.xa.PGXADataSource"
+              factory="org.apache.naming.factory.BeanFactory"
+              serverName="localhost"
+              portNumber="5432"
+              databaseName="narayana_demo_one"
+              user="postgres"
+              password="postgres"/>
+
+    <Resource name="jdbc/databaseTwoXaDataSource"
+              auth="Container"
+              type="org.postgresql.xa.PGXADataSource"
+              factory="org.apache.naming.factory.BeanFactory"
+              serverName="localhost"
+              portNumber="5432"
+              databaseName="narayana_demo_two"
+              user="postgres"
+              password="postgres"/>
+</Context>

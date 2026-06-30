@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:jee="http://www.springframework.org/schema/jee"
        xmlns:mvc="http://www.springframework.org/schema/mvc"
        xmlns:tx="http://www.springframework.org/schema/tx"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="
            http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
            http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/jee https://www.springframework.org/schema/jee/spring-jee.xsd
            http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd
            http://www.springframework.org/schema/tx https://www.springframework.org/schema/tx/spring-tx.xsd">
 
-    <context:property-placeholder location="classpath:application.properties"/>
     <context:component-scan base-package="com.example.narayanaxa"/>
 
     <mvc:annotation-driven/>
@@ -29,37 +30,15 @@
         <constructor-arg ref="narayanaTransactionManager"/>
     </bean>
 
-    <bean id="databaseOneXaDataSource" class="org.postgresql.xa.PGXADataSource">
-        <property name="serverNames">
-            <list>
-                <value>${app.db.one.host}</value>
-            </list>
-        </property>
-        <property name="portNumbers">
-            <list>
-                <value>${app.db.one.port}</value>
-            </list>
-        </property>
-        <property name="databaseName" value="${app.db.one.name}"/>
-        <property name="user" value="${app.db.one.user}"/>
-        <property name="password" value="${app.db.one.password}"/>
-    </bean>
+    <jee:jndi-lookup id="databaseOneXaDataSource"
+                     jndi-name="jdbc/databaseOneXaDataSource"
+                     expected-type="javax.sql.XADataSource"
+                     resource-ref="true"/>
 
-    <bean id="databaseTwoXaDataSource" class="org.postgresql.xa.PGXADataSource">
-        <property name="serverNames">
-            <list>
-                <value>${app.db.two.host}</value>
-            </list>
-        </property>
-        <property name="portNumbers">
-            <list>
-                <value>${app.db.two.port}</value>
-            </list>
-        </property>
-        <property name="databaseName" value="${app.db.two.name}"/>
-        <property name="user" value="${app.db.two.user}"/>
-        <property name="password" value="${app.db.two.password}"/>
-    </bean>
+    <jee:jndi-lookup id="databaseTwoXaDataSource"
+                     jndi-name="jdbc/databaseTwoXaDataSource"
+                     expected-type="javax.sql.XADataSource"
+                     resource-ref="true"/>
 
     <bean id="databaseOneDataSource" class="com.example.narayanaxa.db.NarayanaXaDataSource">
         <constructor-arg value="databaseOne"/>

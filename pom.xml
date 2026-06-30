@@ -6,7 +6,7 @@
     <groupId>com.example</groupId>
     <artifactId>narayana-xa-demo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <packaging>jar</packaging>
+    <packaging>war</packaging>
 
     <name>Narayana XA Demo</name>
     <description>Plain Spring Framework demo using Narayana to commit two PostgreSQL XA datasources atomically.</description>
@@ -16,7 +16,6 @@
         <spring.version>6.2.18</spring.version>
         <narayana.version>7.2.2.Final</narayana.version>
         <postgresql.version>42.7.7</postgresql.version>
-        <jetty.version>12.0.22</jetty.version>
         <junit.version>5.12.2</junit.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -65,14 +64,10 @@
         </dependency>
 
         <dependency>
-            <groupId>org.eclipse.jetty</groupId>
-            <artifactId>jetty-server</artifactId>
-            <version>${jetty.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.eclipse.jetty.ee10</groupId>
-            <artifactId>jetty-ee10-servlet</artifactId>
-            <version>${jetty.version}</version>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
         </dependency>
 
         <dependency>
@@ -84,7 +79,7 @@
     </dependencies>
 
     <build>
-        <defaultGoal>compile exec:java</defaultGoal>
+        <finalName>narayana-xa-demo</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -101,12 +96,9 @@
                 <version>3.5.3</version>
             </plugin>
             <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.5.1</version>
-                <configuration>
-                    <mainClass>com.example.narayanaxa.XaDemoApplication</mainClass>
-                </configuration>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
             </plugin>
         </plugins>
     </build>
