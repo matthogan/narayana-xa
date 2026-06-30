@@ -25,31 +25,50 @@
           class="com.arjuna.ats.jta.UserTransaction"
           factory-method="userTransaction"/>
 
+    <bean id="narayanaTransactionSynchronizationRegistry"
+          class="com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionSynchronizationRegistryImple"/>
+
     <bean id="transactionManager" class="org.springframework.transaction.jta.JtaTransactionManager">
         <constructor-arg ref="narayanaUserTransaction"/>
         <constructor-arg ref="narayanaTransactionManager"/>
     </bean>
 
-    <jee:jndi-lookup id="databaseOneXaDataSource"
-                     jndi-name="jdbc/databaseOneXaDataSource"
-                     expected-type="javax.sql.XADataSource"
-                     resource-ref="true"/>
+    <jee:jndi-lookup id="databaseOneHost" jndi-name="databaseOneHost" expected-type="java.lang.String" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseOnePort" jndi-name="databaseOnePort" expected-type="java.lang.Integer" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseOneName" jndi-name="databaseOneName" expected-type="java.lang.String" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseOneUser" jndi-name="databaseOneUser" expected-type="java.lang.String" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseOnePassword" jndi-name="databaseOnePassword" expected-type="java.lang.String" resource-ref="true"/>
 
-    <jee:jndi-lookup id="databaseTwoXaDataSource"
-                     jndi-name="jdbc/databaseTwoXaDataSource"
-                     expected-type="javax.sql.XADataSource"
-                     resource-ref="true"/>
+    <jee:jndi-lookup id="databaseTwoHost" jndi-name="databaseTwoHost" expected-type="java.lang.String" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseTwoPort" jndi-name="databaseTwoPort" expected-type="java.lang.Integer" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseTwoName" jndi-name="databaseTwoName" expected-type="java.lang.String" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseTwoUser" jndi-name="databaseTwoUser" expected-type="java.lang.String" resource-ref="true"/>
+    <jee:jndi-lookup id="databaseTwoPassword" jndi-name="databaseTwoPassword" expected-type="java.lang.String" resource-ref="true"/>
 
-    <bean id="databaseOneDataSource" class="com.example.narayanaxa.db.NarayanaXaDataSource">
-        <constructor-arg value="databaseOne"/>
-        <constructor-arg ref="databaseOneXaDataSource"/>
-        <constructor-arg ref="narayanaTransactionManager"/>
+    <bean id="databaseOneDataSource" class="com.example.narayanaxa.config.AgroalDataSourceFactoryBean">
+        <property name="name" value="databaseOne"/>
+        <property name="host" ref="databaseOneHost"/>
+        <property name="port" ref="databaseOnePort"/>
+        <property name="databaseName" ref="databaseOneName"/>
+        <property name="user" ref="databaseOneUser"/>
+        <property name="password" ref="databaseOnePassword"/>
+        <property name="minSize" value="0"/>
+        <property name="maxSize" value="10"/>
+        <property name="transactionManager" ref="narayanaTransactionManager"/>
+        <property name="transactionSynchronizationRegistry" ref="narayanaTransactionSynchronizationRegistry"/>
     </bean>
 
-    <bean id="databaseTwoDataSource" class="com.example.narayanaxa.db.NarayanaXaDataSource">
-        <constructor-arg value="databaseTwo"/>
-        <constructor-arg ref="databaseTwoXaDataSource"/>
-        <constructor-arg ref="narayanaTransactionManager"/>
+    <bean id="databaseTwoDataSource" class="com.example.narayanaxa.config.AgroalDataSourceFactoryBean">
+        <property name="name" value="databaseTwo"/>
+        <property name="host" ref="databaseTwoHost"/>
+        <property name="port" ref="databaseTwoPort"/>
+        <property name="databaseName" ref="databaseTwoName"/>
+        <property name="user" ref="databaseTwoUser"/>
+        <property name="password" ref="databaseTwoPassword"/>
+        <property name="minSize" value="0"/>
+        <property name="maxSize" value="10"/>
+        <property name="transactionManager" ref="narayanaTransactionManager"/>
+        <property name="transactionSynchronizationRegistry" ref="narayanaTransactionSynchronizationRegistry"/>
     </bean>
 
     <bean id="databaseOneJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">

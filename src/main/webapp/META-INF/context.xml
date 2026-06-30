@@ -1,22 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context>
-    <Resource name="jdbc/databaseOneXaDataSource"
-              auth="Container"
-              type="org.postgresql.xa.PGXADataSource"
-              factory="org.apache.naming.factory.BeanFactory"
-              serverName="localhost"
-              portNumber="5432"
-              databaseName="narayana_demo_one"
-              user="postgres"
-              password="postgres"/>
+    <Environment name="databaseOneHost" type="java.lang.String" value="localhost" override="false"/>
+    <Environment name="databaseOnePort" type="java.lang.Integer" value="5432" override="false"/>
+    <Environment name="databaseOneName" type="java.lang.String" value="narayana_demo_one" override="false"/>
+    <Environment name="databaseOneUser" type="java.lang.String" value="postgres" override="false"/>
+    <Environment name="databaseOnePassword" type="java.lang.String" value="mojomojo1" override="false"/>
 
-    <Resource name="jdbc/databaseTwoXaDataSource"
-              auth="Container"
-              type="org.postgresql.xa.PGXADataSource"
-              factory="org.apache.naming.factory.BeanFactory"
-              serverName="localhost"
-              portNumber="5432"
-              databaseName="narayana_demo_two"
-              user="postgres"
-              password="postgres"/>
+    <Environment name="databaseTwoHost" type="java.lang.String" value="localhost" override="false"/>
+    <Environment name="databaseTwoPort" type="java.lang.Integer" value="5432" override="false"/>
+    <Environment name="databaseTwoName" type="java.lang.String" value="narayana_demo_two" override="false"/>
+    <Environment name="databaseTwoUser" type="java.lang.String" value="postgres" override="false"/>
+    <Environment name="databaseTwoPassword" type="java.lang.String" value="mojomojo1" override="false"/>
 </Context>

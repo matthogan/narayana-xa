@@ -61,7 +61,7 @@ public class HomeController {
                 .queryParam("status", status)
                 .build()
                 .toUriString();
-        return new RedirectView(redirectUrl);
+        return new RedirectView(redirectUrl, true);
     }
 
     private RecentItems recent(Supplier<List<DemoItem>> supplier) {
@@ -189,7 +189,7 @@ public class HomeController {
                     <main>
                         <h1>Narayana XA Demo</h1>
                         %s
-                        <form method="post" action="/submit">
+                        <form method="post" action="submit">
                             <label>
                                 Database one value
                                 <input type="text" name="databaseOneValue" maxlength="250" required>

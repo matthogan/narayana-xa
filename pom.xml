@@ -15,6 +15,7 @@
         <java.version>21</java.version>
         <spring.version>6.2.18</spring.version>
         <narayana.version>7.2.2.Final</narayana.version>
+        <agroal.version>3.2.1</agroal.version>
         <postgresql.version>42.7.7</postgresql.version>
         <junit.version>5.12.2</junit.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -56,6 +57,21 @@
             <groupId>jakarta.transaction</groupId>
             <artifactId>jakarta.transaction-api</artifactId>
             <version>2.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>io.agroal</groupId>
+            <artifactId>agroal-api</artifactId>
+            <version>${agroal.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.agroal</groupId>
+            <artifactId>agroal-pool</artifactId>
+            <version>${agroal.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.agroal</groupId>
+            <artifactId>agroal-narayana</artifactId>
+            <version>${agroal.version}</version>
         </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>
