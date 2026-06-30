@@ -1,0 +1,32 @@
+# Maven / Java build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven local/runtime metadata
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Narayana transaction/object store runtime files
+ObjectStore/
+PutObjectStoreDirHere/
+tx-object-store/
+transaction-logs/
+narayana-object-store/
+
+# Logs
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
