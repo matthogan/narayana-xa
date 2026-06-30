@@ -1,10 +1,9 @@
 package com.example.narayanaxa;
 
-import com.example.narayanaxa.config.AppConfig;
 import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
 import org.eclipse.jetty.ee10.servlet.ServletHolder;
 import org.eclipse.jetty.server.Server;
-import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
+import org.springframework.web.context.support.XmlWebApplicationContext;
 import org.springframework.web.servlet.DispatcherServlet;
 
 public final class XaDemoApplication {
@@ -15,8 +14,8 @@ public final class XaDemoApplication {
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(System.getenv().getOrDefault("APP_PORT", "8080"));
 
-        AnnotationConfigWebApplicationContext applicationContext = new AnnotationConfigWebApplicationContext();
-        applicationContext.register(AppConfig.class);
+        XmlWebApplicationContext applicationContext = new XmlWebApplicationContext();
+        applicationContext.setConfigLocation("classpath:application-context.xml");
 
         ServletContextHandler servletContext = new ServletContextHandler(ServletContextHandler.SESSIONS);
         servletContext.setContextPath("/");

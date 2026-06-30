@@ -1,6 +1,7 @@
 # Narayana XA Demo
 
 Plain Spring Framework 6.2.18 project using Narayana JTA to coordinate one XA transaction across two PostgreSQL databases.
+Spring wiring is defined in `src/main/resources/application-context.xml`.
 
 ## Database setup
 

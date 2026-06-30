@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd
+           http://www.springframework.org/schema/tx https://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <context:property-placeholder location="classpath:application.properties"/>
+    <context:component-scan base-package="com.example.narayanaxa"/>
+
+    <mvc:annotation-driven/>
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+
+    <bean id="narayanaTransactionManager"
+          class="com.arjuna.ats.jta.TransactionManager"
+          factory-method="transactionManager"/>
+
+    <bean id="narayanaUserTransaction"
+          class="com.arjuna.ats.jta.UserTransaction"
+          factory-method="userTransaction"/>
+
+    <bean id="transactionManager" class="org.springframework.transaction.jta.JtaTransactionManager">
+        <constructor-arg ref="narayanaUserTransaction"/>
+        <constructor-arg ref="narayanaTransactionManager"/>
+    </bean>
+
+    <bean id="databaseOneXaDataSource" class="org.postgresql.xa.PGXADataSource">
+        <property name="serverNames">
+            <list>
+                <value>${app.db.one.host}</value>
+            </list>
+        </property>
+        <property name="portNumbers">
+            <list>
+                <value>${app.db.one.port}</value>
+            </list>
+        </property>
+        <property name="databaseName" value="${app.db.one.name}"/>
+        <property name="user" value="${app.db.one.user}"/>
+        <property name="password" value="${app.db.one.password}"/>
+    </bean>
+
+    <bean id="databaseTwoXaDataSource" class="org.postgresql.xa.PGXADataSource">
+        <property name="serverNames">
+            <list>
+                <value>${app.db.two.host}</value>
+            </list>
+        </property>
+        <property name="portNumbers">
+            <list>
+                <value>${app.db.two.port}</value>
+            </list>
+        </property>
+        <property name="databaseName" value="${app.db.two.name}"/>
+        <property name="user" value="${app.db.two.user}"/>
+        <property name="password" value="${app.db.two.password}"/>
+    </bean>
+
+    <bean id="databaseOneDataSource" class="com.example.narayanaxa.db.NarayanaXaDataSource">
+        <constructor-arg value="databaseOne"/>
+        <constructor-arg ref="databaseOneXaDataSource"/>
+        <constructor-arg ref="narayanaTransactionManager"/>
+    </bean>
+
+    <bean id="databaseTwoDataSource" class="com.example.narayanaxa.db.NarayanaXaDataSource">
+        <constructor-arg value="databaseTwo"/>
+        <constructor-arg ref="databaseTwoXaDataSource"/>
+        <constructor-arg ref="narayanaTransactionManager"/>
+    </bean>
+
+    <bean id="databaseOneJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <constructor-arg ref="databaseOneDataSource"/>
+    </bean>
+
+    <bean id="databaseTwoJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <constructor-arg ref="databaseTwoDataSource"/>
+    </bean>
+</beans>
