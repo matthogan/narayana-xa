@@ -34,8 +34,8 @@ class ApplicationContextXmlTest {
 
     @Test
     void loadsSpringXmlContextWithTomcatJndiEntries() {
-        bindDatabase("databaseOne", "narayana_demo_one");
-        bindDatabase("databaseTwo", "narayana_demo_two");
+        bindDatabase("databaseOne", "jdbc:oracle:thin:@//localhost:1521/narayana_demo_one");
+        bindDatabase("databaseTwo", "jdbc:oracle:thin:@//localhost:1521/narayana_demo_two");
 
         try (ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("application-context.xml")) {
             assertNotNull(context.getBean("databaseOneDataSource"));
@@ -44,12 +44,10 @@ class ApplicationContextXmlTest {
         }
     }
 
-    private void bindDatabase(String prefix, String databaseName) {
-        MapInitialContextFactory.bind("java:comp/env/" + prefix + "Host", "localhost");
-        MapInitialContextFactory.bind("java:comp/env/" + prefix + "Port", 5432);
-        MapInitialContextFactory.bind("java:comp/env/" + prefix + "Name", databaseName);
-        MapInitialContextFactory.bind("java:comp/env/" + prefix + "User", "postgres");
-        MapInitialContextFactory.bind("java:comp/env/" + prefix + "Password", "postgres");
+    private void bindDatabase(String prefix, String jdbcUrl) {
+        MapInitialContextFactory.bind("java:comp/env/" + prefix + "JdbcUrl", jdbcUrl);
+        MapInitialContextFactory.bind("java:comp/env/" + prefix + "User", "demo");
+        MapInitialContextFactory.bind("java:comp/env/" + prefix + "Password", "mojomojo1");
     }
 
     public static final class MapInitialContextFactory implements InitialContextFactory {

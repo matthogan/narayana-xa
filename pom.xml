@@ -9,14 +9,14 @@
     <packaging>war</packaging>
 
     <name>Narayana XA Demo</name>
-    <description>Plain Spring Framework demo using Narayana to commit two PostgreSQL XA datasources atomically.</description>
+    <description>Plain Spring Framework demo using Narayana to commit two Oracle XA datasources atomically.</description>
 
     <properties>
         <java.version>21</java.version>
         <spring.version>6.2.18</spring.version>
         <narayana.version>7.2.2.Final</narayana.version>
         <agroal.version>3.2.1</agroal.version>
-        <postgresql.version>42.7.7</postgresql.version>
+        <oracle.jdbc.version>23.26.2.0.0</oracle.jdbc.version>
         <junit.version>5.12.2</junit.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -74,9 +74,9 @@
             <version>${agroal.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <version>${postgresql.version}</version>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>${oracle.jdbc.version}</version>
         </dependency>
 
         <dependency>

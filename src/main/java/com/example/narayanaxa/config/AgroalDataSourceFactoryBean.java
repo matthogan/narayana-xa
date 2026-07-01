@@ -9,7 +9,7 @@ import jakarta.transaction.TransactionManager;
 import jakarta.transaction.TransactionSynchronizationRegistry;
 import java.sql.SQLException;
 import javax.sql.DataSource;
-import org.postgresql.xa.PGXADataSource;
+import oracle.jdbc.xa.client.OracleXADataSource;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.beans.factory.InitializingBean;
@@ -17,9 +17,7 @@ import org.springframework.beans.factory.InitializingBean;
 public class AgroalDataSourceFactoryBean implements FactoryBean<DataSource>, InitializingBean, DisposableBean {
 
     private String name;
-    private String host;
-    private int port;
-    private String databaseName;
+    private String jdbcUrl;
     private String user;
     private String password;
     private int minSize;
@@ -42,12 +40,10 @@ public class AgroalDataSourceFactoryBean implements FactoryBean<DataSource>, Ini
                         .transactionIntegration(transactionIntegration)
                         .connectionFactoryConfiguration(factory -> factory
                                 .autoCommit(false)
-                                .connectionProviderClass(PGXADataSource.class)
+                                .connectionProviderClass(OracleXADataSource.class)
                                 .principal(new NamePrincipal(user))
                                 .credential(new SimplePassword(password))
-                                .xaProperty("serverName", host)
-                                .xaProperty("portNumber", Integer.toString(port))
-                                .xaProperty("databaseName", databaseName)));
+                                .xaProperty("URL", jdbcUrl)));
 
         dataSource = AgroalDataSource.from(configuration);
     }
@@ -78,16 +74,8 @@ public class AgroalDataSourceFactoryBean implements FactoryBean<DataSource>, Ini
         this.name = name;
     }
 
-    public void setHost(String host) {
-        this.host = host;
-    }
-
-    public void setPort(int port) {
-        this.port = port;
-    }
-
-    public void setDatabaseName(String databaseName) {
-        this.databaseName = databaseName;
+    public void setJdbcUrl(String jdbcUrl) {
+        this.jdbcUrl = jdbcUrl;
     }
 
     public void setUser(String user) {

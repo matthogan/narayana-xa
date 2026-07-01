@@ -7,24 +7,14 @@
     <display-name>Narayana XA Demo</display-name>
 
     <env-entry>
-        <env-entry-name>databaseOneHost</env-entry-name>
+        <env-entry-name>databaseOneJdbcUrl</env-entry-name>
         <env-entry-type>java.lang.String</env-entry-type>
-        <env-entry-value>localhost</env-entry-value>
-    </env-entry>
-    <env-entry>
-        <env-entry-name>databaseOnePort</env-entry-name>
-        <env-entry-type>java.lang.Integer</env-entry-type>
-        <env-entry-value>5432</env-entry-value>
-    </env-entry>
-    <env-entry>
-        <env-entry-name>databaseOneName</env-entry-name>
-        <env-entry-type>java.lang.String</env-entry-type>
-        <env-entry-value>narayana_demo_one</env-entry-value>
+        <env-entry-value>jdbc:oracle:thin:@//localhost:1521/narayana_demo_one</env-entry-value>
     </env-entry>
     <env-entry>
         <env-entry-name>databaseOneUser</env-entry-name>
         <env-entry-type>java.lang.String</env-entry-type>
-        <env-entry-value>postgres</env-entry-value>
+        <env-entry-value>demo</env-entry-value>
     </env-entry>
     <env-entry>
         <env-entry-name>databaseOnePassword</env-entry-name>
@@ -32,24 +22,14 @@
         <env-entry-value>mojomojo1</env-entry-value>
     </env-entry>
     <env-entry>
-        <env-entry-name>databaseTwoHost</env-entry-name>
+        <env-entry-name>databaseTwoJdbcUrl</env-entry-name>
         <env-entry-type>java.lang.String</env-entry-type>
-        <env-entry-value>localhost</env-entry-value>
-    </env-entry>
-    <env-entry>
-        <env-entry-name>databaseTwoPort</env-entry-name>
-        <env-entry-type>java.lang.Integer</env-entry-type>
-        <env-entry-value>5432</env-entry-value>
-    </env-entry>
-    <env-entry>
-        <env-entry-name>databaseTwoName</env-entry-name>
-        <env-entry-type>java.lang.String</env-entry-type>
-        <env-entry-value>narayana_demo_two</env-entry-value>
+        <env-entry-value>jdbc:oracle:thin:@//localhost:1521/narayana_demo_two</env-entry-value>
     </env-entry>
     <env-entry>
         <env-entry-name>databaseTwoUser</env-entry-name>
         <env-entry-type>java.lang.String</env-entry-type>
-        <env-entry-value>postgres</env-entry-value>
+        <env-entry-value>demo</env-entry-value>
     </env-entry>
     <env-entry>
         <env-entry-name>databaseTwoPassword</env-entry-name>
